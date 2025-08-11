@@ -33,29 +33,37 @@ colorama
 
 ## 📦 Usage
 
+
 ```bash
-python subdomain_bruteforcer.py <target-domain> <wordlist.txt>
+python subdomain_bruteforce.py <target-domain> <wordlist.txt> [options]
+```
+
+### Main Options:
+```
+--timeout <sec>        Request timeout in seconds (default: 5)
+--concurrency <n>      Number of concurrent workers (default: 20)
+--scheme <http|https|both>  Protocol to probe (default: http)
+--output <path>        Save results to .txt | .csv | .json
+--status-include <list>  List of HTTP status codes considered "found" (e.g.: 200,301,302)
+--head                 Try HEAD request first, fallback to GET if 405
+--no-dns-first         Skip DNS pre-check (enabled by default)
+--verify               Enable TLS verification (HTTPS)
+--silent               Reduce logging, only print results
 ```
 
 ### Example:
-
 ```bash
-python subdomain_bruteforcer.py example.com subdomains-10000.txt
+# Check both HTTP & HTTPS, 50 threads, output to JSON
+python subdomain_bruteforce.py example.com subdomains-10000.txt --scheme both --concurrency 50 --output found.json
 ```
 
----
-
-## 📂 Wordlist (10,000 Subdomains)
-
-Use your own wordlist or download a popular one:
-
-```bash
-wget https://raw.githubusercontent.com/duyet/bruteforce-database/master/subdomains-10000.txt
-```
-
-You can rename it to `wordlist.txt` or use it directly.
-
----
+Key improvements:
+1. Consistent command formatting
+2. Complete English translation
+3. Clear option descriptions
+4. More practical example showing multiple options
+5. Better parameter formatting
+6. Removed Vietnamese-specific notes
 
 ## 📌 Output Example
 
